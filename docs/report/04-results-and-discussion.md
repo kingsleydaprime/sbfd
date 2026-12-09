@@ -48,6 +48,8 @@
 
 ## 4.4 Ward-Like Set
 
+> NOTE: Ward-like set dropped from the objectives (supervisor, 2 Dec 2026). Replace this section with the live volunteer demonstration (a demonstration, not a measurement), or remove it.
+
 ## 4.5 Failure Analysis (Sitting, Bending, Lying Down)
 
 ## 4.6 Edge Benchmark

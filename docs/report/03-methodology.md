@@ -17,6 +17,7 @@
 > NOTE: URFD files per sequence (from the dataset page, checked 11 Nov 2026): `*-cam0.mp4` is a **preview composite (depth | RGB side by side)** and is not used as input. Input is `*-cam0-rgb.zip` (RGB PNG frames). Also `*-cam0-d.zip` (depth PNG16), `*-data.csv` (frame number, ms since start, accelerometer), `*-acc.csv`. Falls have cam0 + cam1; ADLs have cam0 only, so use **cam0** for both to keep the view the same.
 > NOTE: URFD frame rate is not stated on the page; derived from the ms column of `*-data.csv` (25 Nov 2026): fall-01 160 frames over 5305 ms, fall-02 110 frames over 3637 ms, both 33.4 ms per frame ≈ **30 fps**. Formula: fps = (frames − 1) ÷ (last ms − first ms) × 1000. adl-01/02 not yet checked.
 > NOTE: URFD per-frame labels: `urfall-cam0-falls.csv` and `urfall-cam0-adls.csv`, with label −1 = not lying, 0 = temporary pose (transition), 1 = lying on ground. These are lying labels, not fall labels: decide how they map to window labels (e.g. fall = window containing the 0→1 transition). Record it in the protocol.
+> NOTE (resolved 9 Dec 2026, `docs/protocol.md` §4): URFD fall frames = label 0 in **fall clips only**; in daily-activity clips every frame is not fall. Lying (label 1) is not fall. The window rule in §5 of the protocol then applies.
 > NOTE: URFD: CC BY-NC-SA 4.0. UP-Fall and Le2i licences **unverified**.
 
 ## 3.3 Software Environment
@@ -35,6 +36,7 @@
 ## 3.5 Preprocessing
 
 > NOTE: Planned (not yet implemented): person/joint selection, gap filling (≤5 frames, linear, with mask), hip-centred torso-scaled normalisation with minimum L clamp, sliding windows (W ≈ 1 s, stride S), majority-rule labels. Hip speed is computed before centring. No per-video min-max scaling.
+> NOTE (superseded 9 Dec 2026 by `docs/protocol.md`): resample to 15 fps first; windows are **2 s** with a **0.5 s** stride (not ≈1 s); the majority rule is replaced by the half-of-the-fall rule with an ambiguous band. Window count formula still holds, in resampled frames.
 > NOTE: Window count = ⌊(N − W)/S⌋ + 1.
 
 ## 3.6 Classifiers

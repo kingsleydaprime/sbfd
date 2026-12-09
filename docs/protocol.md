@@ -141,7 +141,7 @@ windows called fall:
 | Precision | TP / (TP + FP) | Share of "fall" calls that were right |
 | G-mean | √(sensitivity × specificity) | One number that drops if either of the two is poor |
 | F1 | 2 × precision × recall / (precision + recall) | Balance of precision and recall |
-| F2 | 5 × precision × recall / (4 × precision + recall) | Like F1, but recall counts four times as much |
+| F2 | 5 × precision × recall / (4 × precision + recall) | Like F1, but recall counts twice as much as precision |
 
 Accuracy is not reported on its own, because most windows are not falls: a model that never says "fall"
 would still score high.
