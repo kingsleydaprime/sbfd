@@ -65,6 +65,8 @@ RTMPose (Jiang et al., 2023) is a top-down estimator built for real-time use. It
 
 The project uses one accurate and one lightweight estimator, so that the effect of the estimator on both detection performance and speed can be measured. RTMPose is the accurate candidate, because it reports high accuracy on COCO while still running in real time on an ordinary processor. AlphaPose, which gave the best accuracy in the comparison cited by Hoang et al. (2023), is not used. It is built for NVIDIA GPUs and is heavy, while the speed of this system is compared on a laptop, a Jetson Orin Nano and a Raspberry Pi 5, and only the Jetson has an NVIDIA GPU. MediaPipe BlazePose is the lightweight candidate, because it is designed for fast inference on ordinary processors. Both are used as released, with their weights fixed.
 
+> NOTE (9 Dec 2026): the Pi is a **Raspberry Pi 4**, not a Pi 5 (the department's device). Update "Raspberry Pi 5" in the paragraph above.
+
 > NOTE (decided 2026-12-02): `rtmlib` with `onnxruntime` 1.32.0 installs on Python 3.14. RTMPose figures are from the arXiv abstract (2303.07399); the abstract does not say whether person-detection time is included. Supervisor to be told of the switch from AlphaPose.
 
 ## 2.5 Preprocessing of Skeleton Data

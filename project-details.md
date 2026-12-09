@@ -73,7 +73,7 @@ These came up after the proposal text above was written. The text is left unchan
 - **Le2i daily-activity count:** the Hoang et al. (2023) survey gives 48, the Alam et al. (2022) review gives 79. Count the files after download and correct the table.
 - **Frame-level fall labels:** check whether each dataset provides them. Where it gives only one label per video, the fall period is marked by hand.
 - **Licences and citation terms:** URFD is CC BY-NC-SA 4.0 (non-commercial academic use). UP-Fall and Le2i terms are not yet confirmed.
-- **Supervisor decisions (updated 24 Nov 2026):** edge hardware approved, both Raspberry Pi and NVIDIA Jetson (exact models and access dates to record). Ward-like recording approved; consent and approval documents still being obtained, so no recording until they are signed. Raw-video baseline: not done, listed as future work.
+- **Supervisor decisions (updated 24 Nov 2026):** edge hardware approved, both Raspberry Pi and NVIDIA Jetson (exact models and access dates to record). Update 9 Dec 2026: the Pi is a Raspberry Pi 4 (department's device); Jetson Orin Nano. Ward-like recording approved; consent and approval documents still being obtained, so no recording until they are signed. Raw-video baseline: not done, listed as future work.
 
 ## References
 

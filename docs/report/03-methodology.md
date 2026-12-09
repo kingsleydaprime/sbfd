@@ -52,4 +52,6 @@
 ## 3.9 Edge Benchmarking
 
 > NOTE: End-to-end FPS, latency, peak memory, with pose extraction included.
+> NOTE: Device confirmed 9 Dec 2026: the department's Pi is a **Raspberry Pi 4** (not a Pi 5). Devices: laptop, NVIDIA Jetson Orin Nano, Raspberry Pi 4. Still to record: Pi 4 RAM (1/2/4/8 GB), OS (must be 64-bit), cooling; laptop CPU and RAM.
+> NOTE: Order of work (supervisor, 9 Dec 2026): timing on the devices is done with the handcrafted model and both pose estimators *before* the deep models are trained; the deep models are then timed with the same script. Worth one sentence in 3.9 so the reader knows all classifiers were timed the same way.
 > NOTE: Edge hardware approved by supervisor (24 Nov 2026): Raspberry Pi **and** NVIDIA Jetson. Record exact models (e.g. Pi 4/5, RAM; Jetson Nano/Orin), OS and power mode. Two devices = CPU-only edge vs GPU edge, a useful contrast.
