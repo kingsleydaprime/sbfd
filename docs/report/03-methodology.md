@@ -44,6 +44,9 @@
 ## 3.7 Evaluation Protocol
 
 > NOTE: Summarise `docs/protocol.md` once it's written (before any training). Subject-wise 5-fold on UP-Fall, cross-dataset tests without retraining.
+> NOTE (protocol drafted 9 Dec 2026, `docs/protocol.md`): resample to 15 fps from real timestamps; 2 s windows, 0.5 s stride; window = fall if fall frames ≥ ½ × min(window, fall length), not fall if none, otherwise ambiguous (left out of training and window scores, kept for event scores); 4-fold pilot on S1-4, 5-fold main on all 17 subjects (`configs/splits.json`); threshold = best F2 on validation subjects; window-level and event-level measures (falls detected, false alarms per hour, delay to alarm).
+> NOTE: URFD marks every fall as exactly 1.00 s (30 frames of label 0, all 30 fall clips, checked 9 Dec 2026) while UP-Fall S1A1T1's falling period is ~2.8 s. The datasets define "the fall" differently, which is why the window label rule uses half of the fall rather than half of the window. Worth one sentence in 3.7.
+> NOTE: URFD daily-activity clips contain 819 label-0 frames ("temporarily low", e.g. sitting or lying down). They are treated as not fall.
 
 ## 3.8 Metrics
 

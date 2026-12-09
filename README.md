@@ -32,7 +32,7 @@ Done so far:
 Order of work agreed with the supervisor:
 
 1. [ ] Download UP-Fall Subjects 1 to 4 and test on people the model has never seen (handcrafted features + tree model)
-2. [ ] Write the evaluation protocol: window length, labelling rule, measures (`docs/protocol.md`)
+2. [~] Write the evaluation protocol (drafted, under review): window length, labelling rule, measures (`docs/protocol.md`)
 3. [ ] Add RTMPose as the second, more accurate pose estimator
 4. [ ] Time the full pipeline on the laptop, an NVIDIA Jetson Orin Nano and a Raspberry Pi 4
 5. [ ] Train the two deep models on the same windows: a recurrent network and ST-GCN
@@ -134,7 +134,7 @@ Check the licence and citation terms of each dataset before use.
 ## Documents
 
 - Report: `docs/report/` (Introduction, Literature Review, Methodology, Results and Discussion, Conclusion, references).
-- Evaluation protocol: `docs/protocol.md` (to be written before any training).
+- Evaluation protocol: `docs/protocol.md` (window length, labelling rule, subject splits, measures). Subject lists in `configs/splits.json`.
 
 ## References
 
