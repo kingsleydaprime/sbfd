@@ -1,0 +1,44 @@
+Per sequence (each tested by a model that never saw it):
+  Subject1Activity1Trial1Camera1           fall    -> detected
+  adl-01-cam0-rgb                          normal  -> false alarm
+  adl-02-cam0-rgb                          normal  -> false alarm
+  adl-03-cam0-rgb                          normal  -> ok, no alarm
+  adl-04-cam0-rgb                          normal  -> ok, no alarm
+  adl-05-cam0-rgb                          normal  -> false alarm
+  adl-06-cam0-rgb                          normal  -> ok, no alarm
+  adl-07-cam0-rgb                          normal  -> ok, no alarm
+  adl-08-cam0-rgb                          normal  -> ok, no alarm
+  adl-09-cam0-rgb                          normal  -> ok, no alarm
+  adl-10-cam0-rgb                          normal  -> false alarm
+  fall-01-cam0-rgb                         fall    -> detected
+  fall-02-cam0-rgb                         fall    -> detected
+  fall-03-cam0-rgb                         fall    -> MISSED
+  fall-04-cam0-rgb                         fall    -> detected
+  fall-05-cam0-rgb                         fall    -> detected
+  fall-06-cam0-rgb                         fall    -> detected
+  fall-07-cam0-rgb                         fall    -> detected
+  fall-08-cam0-rgb                         fall    -> detected
+  fall-09-cam0-rgb                         fall    -> detected
+  fall-10-cam0-rgb                         fall    -> detected
+
+Per window:
+  sensitivity (falls caught)        68.0%  (34/50)
+  specificity (normal left alone)   94.0%  (312/332)
+
+Speed on this laptop:
+  pose estimation (MediaPipe lite)  34.1 ms per frame
+  classifier                        1.183 ms per window
+
+Most useful features:
+  aspect_change          0.218
+  aspect_end             0.188
+  torso_angle_end        0.109
+  torso_angle_change     0.108
+  head_drop              0.089
+  aspect_start           0.052
+  max_hip_down_speed     0.049
+  max_head_down_speed    0.048
+  hip_drop               0.044
+  torso_angle_start      0.033
+  hip_y_std              0.033
+  max_hip_down_accel     0.028
