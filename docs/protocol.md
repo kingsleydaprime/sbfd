@@ -13,7 +13,7 @@ estimator (MediaPipe BlazePose, RTMPose) and every dataset (UP-Fall, URFD, Le2i)
 | --- | --- |
 | Time base | Every sequence resampled to **15 frames per second** using its real timestamps |
 | Window | **2 s** (30 frames at 15 fps) |
-| Stride | **0.5 s** (a new decision twice a second) |
+| Stride | **0.4 s** (6 frames at 15 fps; a new decision 2.5 times a second) |
 | Fall frames | UP-Fall tags 1-5; URFD label 0 in fall clips only; Le2i annotated fall frames |
 | Window label | **Fall** if it holds at least half of the fall, or is at least half fall. **Not fall** if it holds no fall frames. Anything in between is **ambiguous** |
 | Split | By subject only. 5 folds on all 17 UP-Fall subjects; a 4-fold pilot on Subjects 1-4 first |
@@ -41,13 +41,21 @@ The classifier decides from a 2 s slice of skeletons.
 can hold the fast drop and the moment the person lands. A 1 s window often sees only part of the drop. A 3 s
 window delays the alarm and more often mixes two activities.
 
-## 3. Stride: 0.5 s
+## 3. Stride: 0.4 s
 
-A new window starts every 0.5 s, so the system makes a decision twice a second. Neighbouring windows overlap
-by 1.5 s.
+A new window starts every 0.4 s (6 frames at 15 fps), so the system makes a decision 2.5 times a second.
+Neighbouring windows overlap by 1.6 s.
 
-**Why:** a stride of 0.5 s keeps the delay to the next decision short without producing four near-identical
-windows per second, which would mostly repeat the same information and slow training.
+**Number of windows** in a sequence of *N* frames, with window length *W* and stride *S* (both in frames):
+
+  windows = ⌊(*N* − *W*) / *S*⌋ + 1
+
+Example: a 60 s trial at 15 fps has *N* = 900, so ⌊(900 − 30) / 6⌋ + 1 = **146 windows**.
+
+**Why 0.4 s:** it is a whole number of frames at 15 fps (0.5 s would be 7.5 frames, and a window cannot start
+halfway through a frame). It keeps the delay to the next decision short without producing many
+near-identical windows, which would mostly repeat the same information and slow training. The cost is about
+25% more windows than a 0.5 s stride.
 
 ## 4. Which frames count as falling
 
@@ -184,3 +192,4 @@ would still score high.
 | Date | Change | Reason |
 | --- | --- | --- |
 | 2026-12-09 | First draft | — |
+| 2026-12-15 | Stride 0.5 s → 0.4 s (6 frames); window-count formula added | 0.5 s is 7.5 frames at 15 fps, not a whole number. Changed during review, before any training |

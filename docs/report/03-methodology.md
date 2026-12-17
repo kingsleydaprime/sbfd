@@ -38,6 +38,7 @@
 > NOTE: Planned (not yet implemented): person/joint selection, gap filling (≤5 frames, linear, with mask), hip-centred torso-scaled normalisation with minimum L clamp, sliding windows (W ≈ 1 s, stride S), majority-rule labels. Hip speed is computed before centring. No per-video min-max scaling.
 > NOTE (superseded 9 Dec 2026 by `docs/protocol.md`): resample to 15 fps first; windows are **2 s** with a **0.5 s** stride (not ≈1 s); the majority rule is replaced by the half-of-the-fall rule with an ambiguous band. Window count formula still holds, in resampled frames.
 > NOTE: Window count = ⌊(N − W)/S⌋ + 1.
+> NOTE (15 Dec 2026, `docs/protocol.md` §3): stride is now **0.4 s = 6 frames** at 15 fps, not 0.5 s (0.5 s is 7.5 frames, not a whole number). Neighbouring windows overlap by 1.6 s; a new decision 2.5 times a second. Worked example: a 60 s trial gives N = 900, W = 30, S = 6, so ⌊(900 − 30)/6⌋ + 1 = **146 windows**. Cost: about 25% more windows than a 0.5 s stride.
 
 ## 3.6 Classifiers
 
@@ -47,6 +48,7 @@
 
 > NOTE: Summarise `docs/protocol.md` once it's written (before any training). Subject-wise 5-fold on UP-Fall, cross-dataset tests without retraining.
 > NOTE (protocol drafted 9 Dec 2026, `docs/protocol.md`): resample to 15 fps from real timestamps; 2 s windows, 0.5 s stride; window = fall if fall frames ≥ ½ × min(window, fall length), not fall if none, otherwise ambiguous (left out of training and window scores, kept for event scores); 4-fold pilot on S1-4, 5-fold main on all 17 subjects (`configs/splits.json`); threshold = best F2 on validation subjects; window-level and event-level measures (falls detected, false alarms per hour, delay to alarm).
+> NOTE (15 Dec 2026): stride in the line above is now **0.4 s** (6 frames), changed during protocol review before any training and recorded in the protocol change log. Worth one sentence in 3.7: rule changes are dated and logged, and made before test results are seen.
 > NOTE: URFD marks every fall as exactly 1.00 s (30 frames of label 0, all 30 fall clips, checked 9 Dec 2026) while UP-Fall S1A1T1's falling period is ~2.8 s. The datasets define "the fall" differently, which is why the window label rule uses half of the fall rather than half of the window. Worth one sentence in 3.7.
 > NOTE: URFD daily-activity clips contain 819 label-0 frames ("temporarily low", e.g. sitting or lying down). They are treated as not fall.
 
