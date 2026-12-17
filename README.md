@@ -33,7 +33,7 @@ Order of work agreed with the supervisor:
 
 1. [ ] Download UP-Fall Subjects 1 to 4 and test on people the model has never seen (handcrafted features + tree model)
 2. [~] Write the evaluation protocol (drafted, under review): window length, labelling rule, measures (`docs/protocol.md`)
-3. [ ] Add RTMPose as the second, more accurate pose estimator
+3. [~] Add RTMPose as the second, more accurate pose estimator (`--estimator rtmpose`; written, first run pending)
 4. [ ] Time the full pipeline on the laptop, an NVIDIA Jetson Orin Nano and a Raspberry Pi 4
 5. [ ] Train the two deep models on the same windows: a recurrent network and ST-GCN
 6. [ ] Try the system live on a volunteer as a demonstration (with written consent)
@@ -60,6 +60,9 @@ uv run python -m sbfd.extract --input data/raw/urfd --dataset urfd
 # Folders of image frames, one folder per sequence (UP-Fall style)
 uv run python -m sbfd.extract --input data/raw/upfall --dataset upfall --images --fps 18
 
+# Same, with RTMPose (writes to data/skeletons/rtmpose_balanced/)
+uv run python -m sbfd.extract --input data/raw/upfall --dataset upfall --images --fps 18 --estimator rtmpose
+
 # Draw the extracted skeleton over the video, to check it by eye
 uv run python -m sbfd.overlay --npz data/skeletons/mediapipe_lite/urfd/fall-01-cam0-rgb.npz
 
@@ -67,7 +70,7 @@ uv run python -m sbfd.overlay --npz data/skeletons/mediapipe_lite/urfd/fall-01-c
 uv run python -m sbfd.demo
 ```
 
-`extract` options: `--variant lite|full|heavy` (MediaPipe model size, default `lite`), `--limit N` to try only the first N sequences, `--overwrite` to redo files that already exist.
+`extract` options: `--estimator mediapipe|rtmpose` (default `mediapipe`), `--variant` (MediaPipe: `lite` (default), `full`, `heavy`; RTMPose: `lightweight`, `balanced` (default), `performance`), `--device cpu|cuda` (RTMPose only), `--limit N` to try only the first N sequences, `--overwrite` to redo files that already exist.
 
 ## Folder layout
 
@@ -98,12 +101,16 @@ data/
 The same video keeps the same `<video_id>` in every estimator folder, so results from different pose estimators can be compared file by file. Each `.npz` file holds:
 
 - `keypoints`: array of shape (frames, joints, 3) with x, y and confidence
+- `detected`: per frame, whether a person was found
+- `people`: per frame, how many people the estimator found (one is kept)
+- `ms_per_frame`: estimator time per frame (RTMPose: detector + pose model)
+- `confidence`: what the third keypoint value means (MediaPipe visibility 0 to 1; RTMPose score, not 0 to 1)
 - `fps`, `width`, `height`
 - `joint_names`
 - `estimator`, `variant`, `version`
 - `source_video`: path of the video it came from
 
-All 33 MediaPipe joints are saved. The 13 used by the classifiers (nose, shoulders, elbows, wrists, hips, knees, ankles) are selected later, during preprocessing.
+All joints the estimator gives are saved: 33 for MediaPipe, 17 (COCO order) for RTMPose. The 13 used by the classifiers (nose, shoulders, elbows, wrists, hips, knees, ankles) are selected later, during preprocessing.
 
 ### Datasets
 

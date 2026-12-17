@@ -1,6 +1,7 @@
 """Draw saved skeletons on top of the source video, to check extraction by eye.
 
     uv run python -m sbfd.overlay --npz data/skeletons/mediapipe_lite/urfd/fall-01-cam0.npz
+    uv run python -m sbfd.overlay --npz data/skeletons/rtmpose_balanced/urfd/fall-01-cam0.npz
 
 Writes <name>_overlay.mp4 next to the .npz file and prints where detection is missing.
 Frames with no person found get a red border and the text "NO DETECTION".
@@ -14,15 +15,22 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-# MediaPipe pose connections (landmark index pairs)
+# Bones by joint name, so the same list works for MediaPipe (33 joints) and
+# RTMPose (17, COCO order). A bone is drawn only if both joints exist in the file.
 EDGES = [
-    (11, 12), (11, 13), (13, 15), (12, 14), (14, 16),
-    (11, 23), (12, 24), (23, 24),
-    (23, 25), (25, 27), (24, 26), (26, 28),
-    (27, 29), (29, 31), (28, 30), (30, 32),
-    (0, 11), (0, 12),
+    ("left_shoulder", "right_shoulder"),
+    ("left_shoulder", "left_elbow"), ("left_elbow", "left_wrist"),
+    ("right_shoulder", "right_elbow"), ("right_elbow", "right_wrist"),
+    ("left_shoulder", "left_hip"), ("right_shoulder", "right_hip"), ("left_hip", "right_hip"),
+    ("left_hip", "left_knee"), ("left_knee", "left_ankle"),
+    ("right_hip", "right_knee"), ("right_knee", "right_ankle"),
+    ("left_ankle", "left_heel"), ("left_heel", "left_foot_index"),
+    ("right_ankle", "right_heel"), ("right_heel", "right_foot_index"),
+    ("nose", "left_shoulder"), ("nose", "right_shoulder"),
 ]
-MIN_VIS = 0.5
+# Below this confidence a joint is not drawn. Both are 0.5: MediaPipe's visibility
+# runs 0 to 1; RTMPose's score is not a probability, and 0.5 is rtmlib's own default.
+MIN_CONF = {"mediapipe": 0.5, "rtmpose": 0.5}
 
 
 def frames_of(source: Path):
@@ -61,6 +69,9 @@ def main() -> None:
 
     d = np.load(args.npz)
     kp, detected, fps = d["keypoints"], d["detected"], float(d["fps"])
+    index = {str(n): i for i, n in enumerate(d["joint_names"])}
+    edges = [(index[a], index[b]) for a, b in EDGES if a in index and b in index]
+    min_conf = MIN_CONF.get(str(d["estimator"]), 0.5)
     source = args.source or Path(str(d["source_video"]))
     if not source.exists():
         raise SystemExit(f"source not found: {source} (pass --source)")
@@ -79,11 +90,11 @@ def main() -> None:
             writer = cv2.VideoWriter(str(out), cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
         if detected[i]:
             pts = kp[i]
-            for a, b in EDGES:
-                if pts[a, 2] > MIN_VIS and pts[b, 2] > MIN_VIS:
+            for a, b in edges:
+                if pts[a, 2] > min_conf and pts[b, 2] > min_conf:
                     cv2.line(frame, tuple(int(v) for v in pts[a, :2]), tuple(int(v) for v in pts[b, :2]), (0, 255, 0), 2)
             for x, y, v in pts:
-                if v > MIN_VIS:
+                if v > min_conf:
                     cv2.circle(frame, (int(x), int(y)), 3, (0, 200, 255), -1)
         else:
             cv2.rectangle(frame, (0, 0), (frame.shape[1] - 1, frame.shape[0] - 1), (0, 0, 255), 6)

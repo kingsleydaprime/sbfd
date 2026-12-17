@@ -32,6 +32,12 @@
 > NOTE: Frames with no detection are stored as NaN with visibility 0, plus a per-frame `detected` flag.
 > NOTE: Pose inference time per frame is recorded during extraction (pose model only, not end-to-end).
 > NOTE: Output: one `.npz` per video under `data/skeletons/<estimator>_<variant>/<dataset>/`, with the same video id across estimators so they can be compared file by file.
+> NOTE (17 Dec 2026): RTMPose added via rtmlib 0.0.16 (ONNX Runtime, CPU). Top-down, two steps per frame: a YOLOX person detector, then RTMPose on the person found. Variant `balanced` by default = YOLOX-m (640×640) + RTMPose-m (256×192, body7); `lightweight` = YOLOX-tiny + RTMPose-s; `performance` = YOLOX-x + RTMPose-x (384×288). Output: 17 joints, COCO order, which contains all 13 joints we keep.
+> NOTE (17 Dec 2026): the detector and pose model are called separately rather than through rtmlib's `Body()`, because `Body()` runs RTMPose on the whole image when no person is detected and so never reports a missed frame. Here, no box means NaN, as with MediaPipe. When several people are detected, the largest box is kept (all datasets have one subject); the count is stored per frame (`people`).
+> NOTE (17 Dec 2026): RTMPose's per-joint score is a SimCC peak value, not a probability, and is not on the same scale as MediaPipe's visibility (0 to 1). Any confidence threshold in preprocessing must be chosen per estimator. Timing for RTMPose covers detector + pose model together.
+> NOTE (17 Dec 2026): MediaPipe output checked unchanged after the refactor: URFD fall-01 re-extracted, identical detections and keypoints (max difference 0.0).
+> NOTE (17 Dec 2026, first RTMPose run, URFD fall-01, 160 frames): person found in 81% (RTMPose balanced) vs 78% (MediaPipe lite). Both 116, RTMPose only 14, MediaPipe only 9, neither 21. RTMPose misses frames 112-158 (person lying on the floor after the fall). Never more than one person detected. Scores 0.08-1.06 (confirms not 0 to 1). Timings from this run are NOT valid: laptop was on battery at 800 MHz (rule: plugged in, nothing else running).
+> NOTE (17 Dec 2026, overlay checked by eye, Kingsley): where RTMPose finds the person during the fall, the joints sit on the right body parts and follow the body. Missing frames: RTMPose 112-117, 127-128, 130, 138-158 (30); MediaPipe 121-143, 145, 147-157 (35). Both lose the person once they are lying on the floor, so this is not specific to one estimator. Gaps longer than 5 frames are not filled (3.5), so the "no person found" rule decides those windows.
 
 ## 3.5 Preprocessing
 
