@@ -2,7 +2,7 @@
 
 **A Comparative Study of Handcrafted and Deep Temporal Classifiers Under Subject-Independent Evaluation**
 
-- **Author:** Kingsley Ihemelandu (Matric No: 210407040)
+- **Author:** Kingsley Ihemelandu
 - **Supervisor:** Dr. Micheal Ogundero
 - **Department:** Systems Engineering, University of Lagos
 - **Status:** Project proposal, draft of 10 November 2026 (aim and objectives updated 2 December 2026)
