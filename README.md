@@ -2,7 +2,7 @@
 
 Final year project, Department of Systems Engineering, University of Lagos.
 
-- **Author:** Kingsley Ihemelandu (Matric No: 210407040)
+- **Author:** Kingsley Ihemelandu
 - **Supervisor:** Dr. Micheal Ogundero
 
 ## What this project does
